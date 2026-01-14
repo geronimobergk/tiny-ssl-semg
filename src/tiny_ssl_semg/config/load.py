@@ -1,4 +1,5 @@
-"""Layering: base + profile + overrides => resolved config."""
+"""Layering: base + profile => resolved config."""
+
 from __future__ import annotations
 
 from pathlib import Path

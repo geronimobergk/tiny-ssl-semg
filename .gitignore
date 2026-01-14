@@ -19,10 +19,11 @@ htmlcov/
 *.log
 
 # Data / outputs
-data/
-artifacts/
-runs/
-reports/
+/data/raw/*
+!/data/raw/README.md
+artifacts/*
+runs/*
+reports/*
 checkpoints/
 *.pt
 *.pth

@@ -109,8 +109,7 @@ def main(argv: list[str] | None = None) -> None:
     configure_logging()
     parser = build_parser()
     args = parser.parse_args(argv)
-    overrides = [read_yaml(path) or {} for path in args.overrides]
-    cfg = load_config(args.config, profile=args.profile, overrides=overrides)
+    cfg = load_config(args.config, profile=args.profile)
 
     if args.command == "download":
         download(cfg)
