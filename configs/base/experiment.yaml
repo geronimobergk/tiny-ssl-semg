@@ -1,9 +1,19 @@
 experiment:
   name: "placeholder"
   model: "cnn_baseline"
-  protocol: "loso"
-  dataset: "fixture"
+  protocol: "loso_cross_subject"
+  dataset: "ninapro_db2_exB"
   seed: 0
+  pipeline:
+    kind: "supervised"
+    stages: ["train"]
+  budget:
+    encoder_updates_total: 0
   metrics:
-    selection: "val_loss"
-    report: ["test_acc"]
+    selection_metric: "balanced_accuracy"
+    report: ["macro_f1"]
+  ssl:
+    msm:
+      mask_ratio: 0.15
+      block_len_ms: 20
+      full_channel_mask: false

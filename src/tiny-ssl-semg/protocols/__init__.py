@@ -1,1 +1,0 @@
-"""Evaluation protocol definitions."""

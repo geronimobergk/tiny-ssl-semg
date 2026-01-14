@@ -1,0 +1,3 @@
+pipeline:
+  kind: "supervised"
+  stages: ["train"]

@@ -1,0 +1,3 @@
+pipeline:
+  kind: "ssl_adapt"
+  stages: ["pretrain", "adapt"]

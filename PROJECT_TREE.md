@@ -8,29 +8,34 @@ research-ml-experiment-skeleton/
 │
 ├─ configs/                      # config-first, layered, no silent defaults
 │  ├─ base/
-│  │  ├─ experiment.yaml         # canonical experiment (model, protocol, data, train, metrics)
-│  │  └─ system.yaml             # canonical runtime policy (determinism, precision, logging)
+│  │  ├─ experiment.yaml         # canonical experiment (model, protocol, data, pipeline, metrics)
+│  │  ├─ system.yaml             # canonical runtime policy (determinism, precision, logging)
+│  │  └─ pipelines/              # pipeline definitions (kind + stages)
+│  │     ├─ supervised.yaml
+│  │     ├─ ssl_linear_probe.yaml
+│  │     ├─ ssl_adapt.yaml
+│  │     └─ supervised_compute_matched.yaml
 │  ├─ profiles/
 │  │  ├─ smoke.yaml              # non-reportable: tiny data, few steps
 │  │  ├─ dev.yaml                # non-reportable: fast iterations
 │  │  └─ full.yaml               # reportable: strict guardrails enabled
 │  ├─ plans/
-│  │  ├─ ablation_small.yaml     # cartesian product over factors (models×protocols×seeds)
+│  │  ├─ ablation_small.yaml     # cartesian product over factors (models×protocols×pipelines×seeds)
 │  │  └─ sweep.yaml
 │
 ├─ src/
-│  └─ mlexp/                       # package name (rename)
+│  └─ tiny_ssl_semg/                     # package name
 │     ├─ __init__.py
 │     │
 │     ├─ cli/
 │     │  ├─ __init__.py
-│     │  └─ main.py              # single entrypoint: train / eval / report / plan (optional: overrides)
+│     │  └─ main.py              # single entrypoint: train / eval / report / plan
 │     │
 │     ├─ config/
 │     │  ├─ __init__.py
 │     │  ├─ schema.py            # typed schema + validation (no silent defaults)
-│     │  ├─ load.py              # layering: base + profile + overrides (via cli) => resolved config
-│     │  └─ resolve.py           # fill derived fields, freeze, and emit resolved.yaml
+│     │  ├─ load.py              # layering: base + profile + overrides => resolved config
+│     │  └─ resolve.py           # fill derived fields, freeze, and emit resolved config
 │     │
 │     ├─ identity/
 │     │  ├─ __init__.py
@@ -39,12 +44,14 @@ research-ml-experiment-skeleton/
 │     │
 │     ├─ data/
 │     │  ├─ __init__.py
+│     │  ├─ download.py          # NinaPro DB2 download helper
 │     │  ├─ manifest.py          # build/read manifest; manifest is canonical "what exists"
 │     │  ├─ io.py                # dataset readers (pure, auditable)
-│     │  ├─ transforms.py        # split-safe transforms (fit on train only)
+│     │  ├─ transforms.py        # split-safe transforms (fit on train/calibration only)
+│     │  ├─ windowing.py         # deterministic window extraction + IDs + boundary discard
 │     │  ├─ splits/
 │     │  │  ├─ __init__.py
-│     │  │  ├─ build.py          # build_splits(manifest, protocol_instance) -> SplitBundle
+│     │  │  ├─ build.py          # build_splits(manifest, protocol) -> SplitBundle
 │     │  │  ├─ types.py          # SplitBundle dataclass / typed structure
 │     │  │  ├─ store.py          # read/write SplitBundle as artifact
 │     │  │  └─ leakage_checks.py # hard invariants: no overlap, no leakage
@@ -53,8 +60,10 @@ research-ml-experiment-skeleton/
 │     ├─ protocols/              # evaluation protocol = part of the model
 │     │  ├─ __init__.py
 │     │  ├─ base.py              # Protocol interface: build() + fingerprint()
-│     │  ├─ contract_tests.py    # optional: shared assertions for protocol outputs
-│     │  └─ loso.py              # example protocol instance logic
+│     │  ├─ contract_tests.py    # shared assertions for protocol outputs
+│     │  ├─ loso.py              # LOSO alias
+│     │  ├─ loso_cross_subject.py
+│     │  └─ subject_adaptation.py
 │     │
 │     ├─ models/
 │     │  ├─ __init__.py
@@ -62,36 +71,48 @@ research-ml-experiment-skeleton/
 │     │  ├─ tiny_tcn.py
 │     │  └─ cnn_baseline.py
 │     │
+│     ├─ ssl/
+│     │  ├─ __init__.py
+│     │  ├─ msm.py               # masking + loss
+│     │  ├─ decoder.py           # lightweight recon head
+│     │  └─ pretrain.py          # pretraining runner (encoder-only checkpoint)
+│     │
 │     ├─ training/
 │     │  ├─ __init__.py
-│     │  ├─ loop.py              # strict train/eval contract, one selection metric
-│     │  ├─ checkpointing.py      # checkpoint policy derived from config
-│     │  ├─ metrics.py            # metric computation (test-only for reporting)
-│     │  └─ reproducibility.py    # seeds, deterministic flags, backend settings recorded
+│     │  ├─ budget.py             # compute-matched budget accounting
+│     │  ├─ loop.py              # strict train/eval contract
+│     │  ├─ checkpointing.py     # checkpoint policy derived from config
+│     │  ├─ metrics.py           # metric computation (test-only for reporting)
+│     │  └─ reproducibility.py   # seeds, deterministic flags, backend settings recorded
 │     │
 │     ├─ efficiency/
 │     │  ├─ __init__.py
-│     │  ├─ stats.py              # params, MACs/FLOPs estimates, memory
-│     │  └─ timing.py             # lightweight wall-time sampling
+│     │  ├─ stats.py             # params, MACs/sec, receptive field checks
+│     │  └─ timing.py            # lightweight wall-time sampling
 │     │
 │     ├─ registry/
 │     │  ├─ __init__.py
-│     │  ├─ models.py             # minimal registries (explicit extension points)
+│     │  ├─ models.py            # minimal registries (explicit extension points)
 │     │  ├─ protocols.py
 │     │  └─ datasets.py
 │     │
 │     ├─ orchestration/
 │     │  ├─ __init__.py
-│     │  ├─ run_dir.py            # run identity => directory structure
-│     │  ├─ artifacts.py          # cache policy + validation by hash
-│     │  ├─ runner.py             # executes one run from resolved config
-│     │  └─ plan.py               # expands declarative plans into run specs
+│     │  ├─ run_dir.py           # run identity => directory structure
+│     │  ├─ artifacts.py         # cache policy + validation by hash
+│     │  ├─ runner.py            # executes one run from resolved config
+│     │  └─ plan.py              # expands declarative plans into run specs
 │     │
 │     ├─ reporting/
 │     │  ├─ __init__.py
-│     │  ├─ aggregate.py          # deterministic aggregation from runs/
-│     │  ├─ tables.py             # produces CSV/LaTeX/Markdown tables
-│     │  └─ plots.py              # plots from frozen run trees (no caches)
+│     │  ├─ aggregate.py         # deterministic aggregation from runs/
+│     │  ├─ tables.py            # produces CSV/LaTeX/Markdown tables
+│     │  └─ plots.py             # plots from frozen run trees (no caches)
+│     │
+│     ├─ deploy/
+│     │  ├─ __init__.py
+│     │  ├─ onnx_export.py
+│     │  └─ quant_int8.py
 │     │
 │     └─ utils/
 │        ├─ __init__.py
@@ -99,16 +120,21 @@ research-ml-experiment-skeleton/
 │        └─ typing.py
 │
 ├─ scripts/
-│  ├─ download_data.sh            # optional, explicit data acquisition
-│  ├─ build_manifest.py           # calls rex.data.manifest
-│  └─ reproduce_run.py            # “one-command replay” helper
+│  ├─ download.py                 # wrapper for tiny_ssl_semg.data.download
+│  ├─ build_manifest.py           # calls tiny_ssl_semg.data.manifest
+│  └─ reproduce_run.py            # "one-command replay" helper
 │
 ├─ tests/                         # encode invariants, leakage checks, cli executability
+│  ├─ conftest.py
 │  ├─ test_config_resolves.py
 │  ├─ test_split_no_leakage.py
 │  ├─ test_run_is_self_describing.py
 │  ├─ test_cli_smoke.py
-│  └─ fixtures/
+│  ├─ test_timeblock_splits.py
+│  ├─ test_split_local_normalization.py
+│  ├─ test_ssl_scope.py
+│  ├─ test_budget_accounting.py
+│  └─ test_efficiency_invariants.py
 │
 ├─ outputs/                       # NEVER commit; user-configurable root
 │  ├─ artifacts/                  # disposable caches; validated by hashes
