@@ -1,0 +1,10 @@
+system:
+  determinism:
+    enabled: false
+    seed: 0
+    cudnn_benchmark: false
+    tf32: false
+  precision:
+    amp: false
+  logging:
+    level: "INFO"

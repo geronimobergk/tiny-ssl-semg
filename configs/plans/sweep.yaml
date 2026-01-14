@@ -1,0 +1,6 @@
+plan:
+  name: "sweep"
+  factors:
+    model: ["cnn_baseline"]
+    protocol: ["loso"]
+    seed: [0]

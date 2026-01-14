@@ -1,0 +1,6 @@
+plan:
+  name: "ablation_small"
+  factors:
+    model: ["cnn_baseline", "tiny_tcn"]
+    protocol: ["loso"]
+    seed: [0, 1]

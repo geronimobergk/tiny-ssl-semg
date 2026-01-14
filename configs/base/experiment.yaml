@@ -1,0 +1,9 @@
+experiment:
+  name: "placeholder"
+  model: "cnn_baseline"
+  protocol: "loso"
+  dataset: "fixture"
+  seed: 0
+  metrics:
+    selection: "val_loss"
+    report: ["test_acc"]

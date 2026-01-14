@@ -1,0 +1,4 @@
+profile:
+  name: "smoke"
+  reportable: false
+  max_steps: 5
