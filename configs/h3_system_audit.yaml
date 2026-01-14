@@ -1,0 +1,19 @@
+experiment:
+  name: h3_system_audit
+
+audit:
+  checkpoints:
+    ssl_encoder: checkpoints/h1_ssl_linearprobe_loso/encoder.pt
+    sup_encoder: checkpoints/h1_sup_fromscratch_linearprobe_loso/encoder.pt
+
+  assert_same_architecture: true
+
+  export:
+    onnx: true
+    quantization:
+      int8_ptq: true
+
+  latency:
+    runs: 100
+    warmup: 20
+    threads: 1

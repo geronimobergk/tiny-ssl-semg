@@ -1,4 +1,5 @@
 """Leave-one-subject-out alias."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field

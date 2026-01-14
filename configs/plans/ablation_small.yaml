@@ -1,7 +1,0 @@
-plan:
-  name: "ablation_small"
-  factors:
-    model: ["cnn_baseline", "tiny_tcn"]
-    protocol: ["loso_cross_subject", "subject_adaptation"]
-    pipeline: ["supervised", "ssl_linear_probe", "ssl_adapt"]
-    seed: [0, 1]

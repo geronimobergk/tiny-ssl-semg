@@ -1,4 +1,5 @@
 """Placeholder CNN baseline model."""
+
 from __future__ import annotations
 
 from .base import Model

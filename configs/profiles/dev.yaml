@@ -1,4 +1,0 @@
-profile:
-  name: "dev"
-  reportable: false
-  max_steps: 50

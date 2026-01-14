@@ -1,4 +1,5 @@
 """Deterministic aggregation from runs."""
+
 from __future__ import annotations
 
 

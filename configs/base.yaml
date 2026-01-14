@@ -1,0 +1,81 @@
+# ===============================
+# Base experiment configuration
+# ===============================
+
+experiment:
+  name: base
+  seed: 0
+  deterministic: true
+
+dataset:
+  name: ninapro_db2
+  exercises: [B]
+  modalities: [semg]
+  num_channels: 12
+  sampling_rate_hz: 2000
+  keep_rest: false
+  disambiguate_exercises: true
+  subjects: "1-40" # Use e.g., "1, 2" for quick tests. Use "1-40" for full experiments
+  download:
+    workers: 8
+    keep_zip: false
+    timeout: 30
+    retries: 3
+    chunk_size: 1048576  # 1 MB
+    skip_existing: true
+
+signal:
+  window_ms: 200        # 400 samples
+  hop_ms: 10            # 20 samples
+  discard_transition_windows: true
+
+splits:
+  protocol: loso        # overridden in adaptation configs
+  time_contiguous: true
+  shuffle_windows: false
+
+normalization:
+  type: zscore
+  scope: split_local    # enforced in code
+  epsilon: 1e-6
+
+model:
+  encoder:
+    type: tiny_tcn
+    num_blocks: 4
+    kernel_size: 5
+    channels: [16, 32, 32, 32]
+    depthwise_separable: true
+    norm: groupnorm
+    activation: relu
+    global_pool: mean
+    max_params: 50000
+    min_receptive_field_ms: 200
+
+  classifier:
+    type: linear
+    num_classes: 17
+
+training:
+  optimizer:
+    name: adam
+    lr: 1e-3
+    weight_decay: 1e-4
+
+  batch_size: 128
+  num_workers: 4
+  mixed_precision: false
+
+metrics:
+  primary: balanced_accuracy
+  secondary: macro_f1
+
+system_metrics:
+  compute_macs: true
+  measure_latency: true
+  latency_batch_size: 1
+  latency_device: cpu
+
+logging:
+  log_every_steps: 50
+  save_checkpoints: true

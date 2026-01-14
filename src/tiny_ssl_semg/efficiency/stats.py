@@ -1,4 +1,5 @@
 """Params, MACs, and inference cost helpers."""
+
 from __future__ import annotations
 
 
@@ -17,13 +18,15 @@ def assert_receptive_field(receptive_field_ms: float, min_ms: float = 200.0) -> 
         raise ValueError(f"receptive_field_ms {receptive_field_ms} < {min_ms}")
 
 
-def assert_efficiency_invariants(supervised: dict, ssl: dict, min_rf_ms: float = 200.0) -> None:
+def assert_efficiency_invariants(
+    supervised: dict, ssl: dict, min_rf_ms: float = 200.0
+) -> None:
     if supervised["params"] != ssl["params"]:
         raise ValueError("encoder params differ between supervised and SSL")
     if supervised["receptive_field_ms"] != ssl["receptive_field_ms"]:
         raise ValueError("receptive field differs between supervised and SSL")
-    if macs_per_sec(supervised["macs_per_window"], supervised["hop_seconds"]) != macs_per_sec(
-        ssl["macs_per_window"], ssl["hop_seconds"]
-    ):
+    if macs_per_sec(
+        supervised["macs_per_window"], supervised["hop_seconds"]
+    ) != macs_per_sec(ssl["macs_per_window"], ssl["hop_seconds"]):
         raise ValueError("MACs/sec differs between supervised and SSL")
     assert_receptive_field(supervised["receptive_field_ms"], min_rf_ms)

@@ -6,7 +6,6 @@ import argparse
 
 from ..config.load import load_config
 from ..data import download as download_mod
-from ..utils.io import read_yaml
 from ..utils.logging import configure_logging, get_logger
 
 LOGGER = get_logger(__name__)

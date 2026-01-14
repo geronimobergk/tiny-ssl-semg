@@ -1,4 +1,5 @@
 """Checkpoint policy derived from config."""
+
 from __future__ import annotations
 
 

@@ -1,4 +1,5 @@
 """Hard invariants: no overlap, no leakage."""
+
 from __future__ import annotations
 
 from .types import SplitBundle

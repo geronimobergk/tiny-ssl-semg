@@ -1,4 +1,5 @@
 """Read/write SplitBundle as artifact."""
+
 from __future__ import annotations
 
 import json

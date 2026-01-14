@@ -1,0 +1,24 @@
+experiment:
+  name: h2_sup_adapt_linearhead
+
+splits:
+  protocol: user_adaptation
+  calibration_seconds: [5, 10, 30]
+  evaluation_block: remaining_data
+
+ssl:
+  enabled: false
+
+training:
+  supervised:
+    train_end_to_end: true
+    epochs: 100
+
+adaptation:
+  freeze_encoder: true
+  trainable: linear_head
+  optimizer:
+    name: adam
+    lr: 5e-3
+  steps_per_second: 5
+  max_steps: 200

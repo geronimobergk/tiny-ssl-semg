@@ -1,0 +1,24 @@
+experiment:
+  name: h1_ssl_linearprobe_loso
+
+splits:
+  protocol: loso
+
+ssl:
+  enabled: true
+  method: msm
+  pretrain:
+    data_scope: train_subjects_only
+    mask_ratio: 0.15
+    mask_contiguous: true
+    mask_full_channels: false
+    decoder:
+      enabled: true
+      hidden_dim: 64
+    loss: mse
+    epochs: 100
+
+training:
+  stage: linear_probe
+  freeze_encoder: true
+  epochs: 50

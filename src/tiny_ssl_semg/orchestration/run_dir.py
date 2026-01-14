@@ -1,4 +1,5 @@
 """Run identity to directory structure."""
+
 from __future__ import annotations
 
 from pathlib import Path

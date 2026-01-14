@@ -1,0 +1,24 @@
+run:
+  name_suffix: dev
+  limit_subjects: 6
+  limit_batches:
+    train: 200
+    val: 50
+    test: 50
+
+ssl:
+  pretrain:
+    epochs: 5
+
+training:
+  epochs: 5
+  batch_size: 64
+  num_workers: 2
+
+adaptation:
+  max_steps: 50
+
+logging:
+  save_checkpoints: true
+  keep_last_k: 1
+  log_every_steps: 20

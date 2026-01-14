@@ -1,4 +1,5 @@
 """Metric computation (test-only for reporting)."""
+
 from __future__ import annotations
 
 

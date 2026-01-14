@@ -1,4 +1,5 @@
 """Ensure src/ is on sys.path for local test runs."""
+
 from __future__ import annotations
 
 import sys

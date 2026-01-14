@@ -1,0 +1,24 @@
+run:
+  name_suffix: smoke
+  limit_subjects: 2           # code: take first N subjects deterministically
+  limit_sessions: 1           # optional if dataset has sessions/reps
+  limit_batches:
+    train: 5
+    val: 2
+    test: 2
+
+ssl:
+  pretrain:
+    epochs: 1
+
+training:
+  epochs: 1
+  batch_size: 16
+  num_workers: 0
+
+adaptation:
+  max_steps: 10
+
+logging:
+  save_checkpoints: false
+  log_every_steps: 1

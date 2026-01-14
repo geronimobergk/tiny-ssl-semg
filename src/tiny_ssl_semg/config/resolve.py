@@ -1,4 +1,5 @@
 """Fill derived fields and emit resolved config."""
+
 from __future__ import annotations
 
 from pathlib import Path

@@ -1,4 +1,5 @@
 """INT8 post-training quantization stub."""
+
 from __future__ import annotations
 
 from pathlib import Path

@@ -1,4 +1,5 @@
 """Execute one run from resolved config."""
+
 from __future__ import annotations
 
 

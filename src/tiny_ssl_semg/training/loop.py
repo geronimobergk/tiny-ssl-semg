@@ -1,4 +1,5 @@
 """Strict train/eval contract placeholder."""
+
 from __future__ import annotations
 
 

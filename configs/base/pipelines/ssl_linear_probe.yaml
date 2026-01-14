@@ -1,3 +1,0 @@
-pipeline:
-  kind: "ssl_linear_probe"
-  stages: ["pretrain", "probe"]

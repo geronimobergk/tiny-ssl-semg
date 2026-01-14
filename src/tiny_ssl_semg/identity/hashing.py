@@ -1,4 +1,5 @@
 """Stable hashing for manifests/splits/protocol instances."""
+
 from __future__ import annotations
 
 import hashlib

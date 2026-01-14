@@ -1,4 +1,5 @@
 """One-command replay helper placeholder."""
+
 from __future__ import annotations
 
 

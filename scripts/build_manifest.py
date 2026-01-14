@@ -1,4 +1,5 @@
 """Build manifest entrypoint placeholder."""
+
 from __future__ import annotations
 
 

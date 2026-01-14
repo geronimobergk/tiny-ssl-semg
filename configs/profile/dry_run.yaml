@@ -1,0 +1,16 @@
+run:
+  name_suffix: dry
+  dry_run: true            # code: forward only, no optimizer step
+  limit_batches:
+    train: 1
+    val: 1
+    test: 1
+
+training:
+  batch_size: 8
+  num_workers: 0
+  mixed_precision: false
+
+logging:
+  save_checkpoints: false
+  log_every_steps: 1

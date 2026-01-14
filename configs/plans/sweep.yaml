@@ -1,7 +1,0 @@
-plan:
-  name: "sweep"
-  factors:
-    model: ["cnn_baseline"]
-    protocol: ["loso_cross_subject"]
-    pipeline: ["supervised", "ssl_linear_probe"]
-    seed: [0]

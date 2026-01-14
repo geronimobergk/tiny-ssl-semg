@@ -1,4 +1,5 @@
 """Typed schema placeholder; no silent defaults."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

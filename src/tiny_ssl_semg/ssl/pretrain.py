@@ -1,4 +1,5 @@
 """Pretraining runner placeholder (encoder-only checkpoint)."""
+
 from __future__ import annotations
 
 from pathlib import Path

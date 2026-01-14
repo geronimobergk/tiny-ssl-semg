@@ -1,6 +1,5 @@
 # Self-Supervised Temporal Representation Learning for Energy-Efficient sEMG Gesture Decoding
 
-
 1. Vision & Problem Framing
 Wearable sEMG-based gesture recognition systems frequently fail in real-world deployment, not because models are insufficiently large, but because the learned representations are brittle under two structural constraints:
 1. Strong inter-subject variability, which dominates generalization error.

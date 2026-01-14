@@ -1,4 +1,5 @@
 """Produce tables (CSV/LaTeX/Markdown)."""
+
 from __future__ import annotations
 
 
